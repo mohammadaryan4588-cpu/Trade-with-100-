@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment App</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; text-align: center; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+        input { width: 80%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { background: #28a745; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; width: 85%; }
+        .upi-box { background: #e9ecef; padding: 10px; font-weight: bold; margin: 15px 0; border: 1px dashed #333; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Add Money</h2>
+    <p>Minimum: 100 | Maximum: 5000</p>
+    
+    <input type="number" id="amount" placeholder="Enter Amount (₹)">
+    <input type="text" id="userUpi" placeholder="Your UPI ID (For Commission)">
+    
+    <button onclick="payNow()">Proceed to Pay</button>
+
+    <div id="paymentArea" style="display:none;">
+        <p>Send payment to this UPI:</p>
+        <div class="upi-box">marchantprivate@okaxis</div>
+        <p>After payment, enter Ref No. below:</p>
+        <input type="text" id="refNo" placeholder="UTR / Transaction ID">
+        <button onclick="submitRef()" style="background: #007bff;">Submit Proof</button>
+    </div>
+</div>
+
+<script>
+    function payNow() {
+        let amt = document.getElementById('amount').value;
+        if(amt >= 100 && amt <= 5000) {
+            document.getElementById('paymentArea').style.display = 'block';
+        } else {
+            alert("Please enter amount between 100 and 5000");
+        }
+    }
+
+    function submitRef() {
+        let ref = document.getElementById('refNo').value;
+        let upi = document.getElementById('userUpi').value;
+        let amt = document.getElementById('amount').value;
+
+        if(ref && upi) {
+            alert("Data Sent! Admin will approve ₹" + amt + " to UPI: " + upi);
+            // Yahan hum Google Sheet ka link connect karenge
+        } else {
+            alert("Please fill all details");
+        }
+    }
+</script>
+
+</body>
+</html>
